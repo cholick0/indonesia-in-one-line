@@ -7,12 +7,13 @@ import { dirname } from "node:path";
 const OUTPUT_PATH = process.env.INDONESIA_ENTRY_OUTPUT ?? "/output/entry.txt";
 const MAX_CHARACTERS = 280;
 
-// Revised from the first draft: the reader now walks the scene in second
-// person instead of reading a description of it, and every clause earns its
-// place — one concrete sunrise (pink sand, dragons, warm surf) and a direct
-// invitation to book the flight.
+// Final revision: "Indonesia" leads the line so the promotion is plain from
+// the first word, the sunrise walk stays one concrete scene the reader can
+// see, feel and taste (pink sand, dragons, warm surf, salt on the lips), and
+// the close turns that scene into a booked flight and a morning to wake up
+// inside — every word carries weight, nothing is filler.
 const LINE =
-  "Come walk Komodo's pink-sand beach at sunrise, dragons ambling past like ancient landlords and turquoise surf warm at your ankles — Indonesia is one flight from the wildest morning of your life.";
+  "Indonesia is a sunrise walk on Komodo's pink sand, dragons ambling past like ancient landlords, warm turquoise surf at your ankles and salt on your lips — book the flight and wake up inside the wildest morning of your life.";
 
 function validateLine(line: string): void {
   if (line.includes("\n") || line.includes("\r")) {

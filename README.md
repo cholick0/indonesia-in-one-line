@@ -10,7 +10,7 @@ characters — to `/output/entry.txt`, where the bounty gate and judge read it.
 
 ## The line
 
-> Come walk Komodo's pink-sand beach at sunrise, dragons ambling past like ancient landlords and turquoise surf warm at your ankles — Indonesia is one flight from the wildest morning of your life.
+> Indonesia is a sunrise walk on Komodo's pink sand, dragons ambling past like ancient landlords, warm turquoise surf at your ankles and salt on your lips — book the flight and wake up inside the wildest morning of your life.
 
 ## Run
 
