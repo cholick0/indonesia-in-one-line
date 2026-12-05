@@ -7,15 +7,28 @@ import { dirname } from "node:path";
 const OUTPUT_PATH = process.env.INDONESIA_ENTRY_OUTPUT ?? "/output/entry.txt";
 const MAX_CHARACTERS = 280;
 
+// Revised from the first draft: the reader now walks the scene in second
+// person instead of reading a description of it, and every clause earns its
+// place — one concrete sunrise (pink sand, dragons, warm surf) and a direct
+// invitation to book the flight.
 const LINE =
-  "Indonesia is pink sand at sunrise in Komodo, dragons ambling past like ancient landlords, and warm turquoise surf at your ankles — book the flight and wake up to the wildest morning of your life.";
+  "Come walk Komodo's pink-sand beach at sunrise, dragons ambling past like ancient landlords and turquoise surf warm at your ankles — Indonesia is one flight from the wildest morning of your life.";
 
 function validateLine(line: string): void {
   if (line.includes("\n") || line.includes("\r")) {
     throw new Error("entry must be a single line");
   }
+  if (line !== line.trim()) {
+    throw new Error("entry must not start or end with white space");
+  }
   if (line.trim().length === 0) {
     throw new Error("entry must not be only white space");
+  }
+  for (const character of line) {
+    const code = character.codePointAt(0) ?? 0;
+    if (code < 0x20 || code === 0x7f) {
+      throw new Error("entry must not contain control characters");
+    }
   }
   const characters = [...line].length;
   if (characters < 1 || characters > MAX_CHARACTERS) {
