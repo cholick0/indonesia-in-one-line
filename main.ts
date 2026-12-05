@@ -1,0 +1,49 @@
+// Indonesia in One Line — make.fun bounty entry.
+// Writes one promotional line (at most 280 characters) to /output/entry.txt.
+
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname } from "node:path";
+
+const OUTPUT_PATH = process.env.INDONESIA_ENTRY_OUTPUT ?? "/output/entry.txt";
+const MAX_CHARACTERS = 280;
+
+const LINE =
+  "Indonesia is pink sand at sunrise in Komodo, dragons ambling past like ancient landlords, and warm turquoise surf at your ankles — book the flight and wake up to the wildest morning of your life.";
+
+function validateLine(line: string): void {
+  if (line.includes("\n") || line.includes("\r")) {
+    throw new Error("entry must be a single line");
+  }
+  if (line.trim().length === 0) {
+    throw new Error("entry must not be only white space");
+  }
+  const characters = [...line].length;
+  if (characters < 1 || characters > MAX_CHARACTERS) {
+    throw new Error(
+      `entry must be 1 to ${MAX_CHARACTERS} characters, got ${characters}`,
+    );
+  }
+}
+
+function main(): void {
+  validateLine(LINE);
+
+  // Create the output directory if needed; never delete or recreate it,
+  // because the grader may mount it as a volume.
+  mkdirSync(dirname(OUTPUT_PATH), { recursive: true });
+
+  const bytes = Buffer.from(LINE, "utf8");
+  writeFileSync(OUTPUT_PATH, bytes);
+
+  const written = readFileSync(OUTPUT_PATH);
+  if (!written.equals(bytes)) {
+    throw new Error("read-back check failed: output bytes differ");
+  }
+  validateLine(written.toString("utf8"));
+
+  console.log(
+    `wrote ${[...LINE].length} characters (${bytes.length} bytes) to ${OUTPUT_PATH}`,
+  );
+}
+
+main();
